@@ -4,6 +4,7 @@
 
 - A Raspberry Pi
 - An SD card
+- An USB disk
 - Internet access
 - A PC (Windows, Mac, or Linux) with an SD card reader and an SSH client
 
@@ -18,12 +19,12 @@ This is what I used, so your specific steps might look slightly different:
 
 ## Steps
 
-1. [Write the Raspberry Pi OS to the SD card](#sd)
+1. [Write the Raspberry Pi OS to the USB disk and boot code to the SD card](#sd)
 2. [First boot](#startup)
 3. [Update and configure](#update)
 4. [Backup](#backup)
 
-## <a name="sd"></a>Write the Raspberry Pi OS to the SD card
+## <a name="sd"></a>Write the Raspberry Pi OS to the USB disk and boot code to the SD card
 
 *(From your PC)*
 
@@ -43,7 +44,7 @@ Select '*Raspberry Pi OS (other)*', '*Raspberry Pi OS Lite (32-bit)*' and click 
 
 ### Storage
 
-Select your SD card and click '*NEXT*'
+Select your USB disk and click '*NEXT*'
 
 ### Customisation
 
@@ -74,9 +75,9 @@ Click '*APP OPTIONS*'
 
 - Play sound when finished = OFF
 - Eject media when finiches = OFF
-- Enable anonymous statiscs (telemetry) = OFF
 - Disable warnings = OFF
 - Content Repository = '*Raspberry Pi (default)*'
+- Raspberry Pi Connect for Organisations = OFF
 
 ### Writting
 
@@ -84,11 +85,15 @@ Click '*WRITE*'
 
 Ciclk '*I UNDERSTAND, ERASE AND WRITE*'
 
+### Copy bootfs to the SD card
+
+Copy all files from the 'bootfs' partition on USB disk to the SD card.
+
 ## <a name="startup"></a>First boot
 
 *(From your Raspberry Pi)*
 
-Plug a monitor into the HDMI port, insert the SD card, and power it on. No keyboard or mouse required.
+Plug a monitor into the HDMI port, insert the SD card, connect the USB disk, and power it on. No keyboard or mouse required.
 
 Give it a few minutes (it might restart a couple of times). You should see something like this:
 
