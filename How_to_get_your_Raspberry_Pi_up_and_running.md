@@ -177,20 +177,20 @@ Next, we need to config a few settings.
 ### 1. Switch from Dynamic (DHCP) to a Static IP
 
 ```
-sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.addresses 192.168.1.111/24
-sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.gateway 192.168.1.1
-sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.dns "1.1.1.1 8.8.8.8"
-sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.method manual
+sudo nmcli con mod "netplan-wlan0-mywifi" ipv4.addresses 192.168.1.111/24
+sudo nmcli con mod "netplan-wlan0-mywifi" ipv4.gateway 192.168.1.1
+sudo nmcli con mod "netplan-wlan0-mywifi" ipv4.dns "1.1.1.1 8.8.8.8"
+sudo nmcli con mod "netplan-wlan0-mywifi" ipv4.method manual
 ```
 
 ```
-sudo nmcli con down "netplan-wlan0-PANDORA" && sudo nmcli con up "netplan-wlan0-PANDORA"
+sudo nmcli con down "netplan-wlan0-mywifi" && sudo nmcli con up "netplan-wlan0-mywifi"
 ```
 
 You'll need to reconnect after this step, making sure to use the new static IP address:
 
 ```
-ssh.exe myuser@192.168.1.99
+ssh.exe myuser@192.168.1.111
 ```
 
 ### 2. Update the OS
@@ -206,7 +206,7 @@ sudo apt clean
 ...and then reboot:
 
 ```
-reboot
+sudo reboot
 ```
 
 ## <a name="backup"></a>Backup
