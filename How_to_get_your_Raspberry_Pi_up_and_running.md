@@ -19,12 +19,12 @@ This is what I used, so your specific steps might look slightly different:
 
 ## Steps
 
-1. [Write the Raspberry Pi OS to the USB disk and boot code to the SD card](#sd)
+1. [Write the Raspberry Pi OS to the USB disk and bootfs to the SD card](#sd)
 2. [First boot](#startup)
 3. [Update and configure](#update)
 4. [Backup](#backup)
 
-## <a name="sd"></a>Write the Raspberry Pi OS to the USB disk and boot code to the SD card
+## <a name="sd"></a>Write the Raspberry Pi OS to the USB disk and bootfs to the SD card 
 
 *(From your PC)*
 
@@ -48,13 +48,13 @@ Select your USB disk and click '*NEXT*'
 
 ### Customisation
 
-- Hostname = '*fin392pi*'
+- Hostname = '*mypi*'
 
 - Capital city = '*Madrid (Spain)*'
 - Time zone = '*Europe/MAdrid*'
 - Keyboard layout = '*es*'
  
-- Username = '*fin392*'
+- Username = '*myuser*'
 - Password = '*mypassword*'
 - Confirm apssword = '*mypassword*'
  
@@ -98,9 +98,9 @@ Plug a monitor into the HDMI port, insert the SD card, connect the USB disk, and
 Give it a few minutes (it might restart a couple of times). You should see something like this:
 
 ```
-Raspbian GNU/Linux 12 FIN392PI tty1
-My IP address in 192.168.1.20 fe80:ef73:d389:f130:5526
-FIN392PI login: _
+Raspbian GNU/Linux 13 mypi tty1
+My IP address in 192.168.1.99 fe80:ef73:9999:9999:9999
+mypi login: _
 ```
 
 Note the IP address.
@@ -112,52 +112,52 @@ You can now disconnect the HDMI cable. From here on out, we'll be using SSH to a
 Open your Command Prompt and run the SSH client like this:
 
 ```
-C:\> ssh.exe fin392@192.168.1.20
+ssh.exe mypi@192.168.1.99
 ```
 
-If you see this warning...
-
-``` 
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
-Someone could be eavesdropping on you right now (man-in-the-middle attack)!
-It is also possible that a host key has just been changed.
-The fingerprint for the ED25159 key sent by the remote host is
-SHA256:MFKJ/n8PpDzevg3hmTvr+NFAjE32xn7K4LFW8zXPMTC.
-Please contact your system administrator.
-Add correct host key in C:\\Users\\fin392/.ssh/known_hosts to get rid of this message.
-Offending ECDSA key in C:\\Users\\fin392/.ssh/known_hosts:3
-Host key for 192.168.1.20 has changed and you have requested strict checking.
-Host key verification failed.
-```
-
-...you just need to delete this file:
-
-```
-C:\> del  %USERPROFILE%\.ssh\known_hosts
-```
+> NOTE: In Windows, if you see this warning...
+> 
+> ``` 
+> @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+> @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+> @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+> IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+> Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+> It is also possible that a host key has just been changed.
+> The fingerprint for the ED29959 key sent by the remote host is
+> SHA256:MFKJ/n8PpDz9993hmTvr+NFAjE999n7K4LFW8zXPMTC.
+> Please contact your system administrator.
+> Add correct host key in C:\\Users\\fin392/.ssh/known_hosts to get rid of this message.
+> Offending ECDSA key in C:\\Users\\fin392/.ssh/known_hosts:3
+> Host key for 192.168.1.99 has changed and you have requested strict checking.
+> Host key verification failed.
+> ```
+> 
+> ...you just need to delete this file:
+> 
+> ```
+> C:\> del  %USERPROFILE%\.ssh\known_hosts
+> ```
 
 If the following message is displayed...
 
 ```
-The authenticity of host '192.168.1.20 (192.168.1.20)' can't be established.
-ED25159 key fingerprint is SHA256:MFKJ/n8PpDzevg3hmTvr+NFAjE32xn7K4LFW8zXPMTC.
+The authenticity of host '192.168.1.99 (192.168.1.99)' can't be established.
+ED29959 key fingerprint is SHA256:MFKJ/n8PpDz9993hmTvr+NFAjE999n7K4LFW8zXPMTC.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
 
 ...type '*yes*'.
 
-If everything has gone well, you will be asked for the password of the user '*fin392*':
+If everything has gone well, you will be asked for the password of the user '*myuser*':
 
-```fin392@192.168.1.20's password:```
+```myuser@192.168.1.99's password:```
 
 After type the password, if this message is displayed...
 
 ```
-Linux FIN392PI 6.12.25+rpt-rpi-v7 #1 SMP Raspbian 1:6.12.25-1+rpt1 (2025-04-30) armv7l
+Linux fin392pi 6.18.65+rpt-rpi-v7 #1 SMP Raspbian 1:6.18.65-1+rpt1 (2026-11-27) armv7l
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
@@ -165,63 +165,43 @@ individual files in /usr/share/doc/*/copyright.
 
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
-fin392@FIN392PI:~ $
+myuser@mypi:~ $
 ```
 
 ...congrats, you're now logged into your Raspberry Pi!
 
 ## <a name="update"></a>Update and configure
 
-Next, we need to config a few settings. It's easier to just run all these commands as 'root':
+Next, we need to config a few settings.
+
+### 1. Switch from Dynamic (DHCP) to a Static IP
 
 ```
-sudo -i
-```
-
-### 1. Make *sudo* always ask for the password
-
-Edit the sudoers file:
-
-```
-visudo
-```
-
-Change line ```Defaults        env_reset``` to ```Defaults        env_reset, timestamp_timeout=0```.
-
-Remove file '010_pi-nopasswd'
-
-```
-rm /etc/sudoers.d/010_pi-nopasswd
-```
-
-### 2. Switch from Dynamic (DHCP) to a Static IP
-
-```
-nmcli con mod "preconfigured" ipv4.addresses 192.168.1.20/24
-nmcli con mod "preconfigured" ipv4.gateway 192.168.1.1
-nmcli con mod "preconfigured" ipv4.dns "1.1.1.1 8.8.8.8"
-nmcli con mod "preconfigured" ipv4.method manual
+sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.addresses 192.168.1.111/24
+sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.gateway 192.168.1.1
+sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.dns "1.1.1.1 8.8.8.8"
+sudo nmcli con mod "netplan-wlan0-PANDORA" ipv4.method manual
 ```
 
 ```
-nmcli con down "preconfigured" && nmcli con up "preconfigured"
+sudo nmcli con down "netplan-wlan0-PANDORA" && sudo nmcli con up "netplan-wlan0-PANDORA"
 ```
 
 You'll need to reconnect after this step, making sure to use the new static IP address:
 
 ```
-C:\> ssh.exe fin392@192.168.1.20
+ssh.exe myuser@192.168.1.99
 ```
 
-### 3. Update the OS
+### 2. Update the OS
 
 Run these update commands first...
 
 ```
-sudo -i
-apt update -y
-apt upgrade -y
-apt autoremove -y
+sudo apt update
+sudo apt full-upgrade -y
+sudo apt autoremove --purge -y
+sudo apt clean
 ```
 ...and then reboot:
 
